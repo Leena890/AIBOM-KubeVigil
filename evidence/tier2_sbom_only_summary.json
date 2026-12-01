@@ -1,0 +1,15 @@
+{
+  "tier": "tier2_sbom_only",
+  "total_requests": 100,
+  "true_positives_blocked": 60,
+  "true_negatives_admitted": 40,
+  "false_positives": 0,
+  "false_negatives_bypassed": 0,
+  "attack_detection_rate_pct": 100.0,
+  "false_positive_rate_pct": 0.0,
+  "mean_latency_ms": 3728.18,
+  "stdev_latency_ms": 1717.14,
+  "p50_latency_ms": 4224.92,
+  "p95_latency_ms": 5588.44,
+  "p99_latency_ms": 6369.13
+}

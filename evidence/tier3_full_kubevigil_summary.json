@@ -1,0 +1,15 @@
+{
+  "tier": "tier3_full_kubevigil",
+  "total_requests": 100,
+  "true_positives_blocked": 60,
+  "true_negatives_admitted": 39,
+  "false_positives": 1,
+  "false_negatives_bypassed": 0,
+  "attack_detection_rate_pct": 100.0,
+  "false_positive_rate_pct": 2.5,
+  "mean_latency_ms": 2962.73,
+  "stdev_latency_ms": 1689.91,
+  "p50_latency_ms": 3097.54,
+  "p95_latency_ms": 4313.55,
+  "p99_latency_ms": 4813.04
+}

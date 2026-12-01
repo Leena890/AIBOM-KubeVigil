@@ -1,0 +1,15 @@
+{
+  "tier": "tier1_baseline",
+  "total_requests": 100,
+  "true_positives_blocked": 0,
+  "true_negatives_admitted": 40,
+  "false_positives": 0,
+  "false_negatives_bypassed": 60,
+  "attack_detection_rate_pct": 0.0,
+  "false_positive_rate_pct": 0.0,
+  "mean_latency_ms": 326.28,
+  "stdev_latency_ms": 28.5,
+  "p50_latency_ms": 324.22,
+  "p95_latency_ms": 362.97,
+  "p99_latency_ms": 398.73
+}

@@ -1,0 +1,39 @@
+{
+  "model_1_random_forest": {
+    "model_name": "kubevigil-container-anomaly-detector",
+    "version": "1.1.0",
+    "architecture": "RandomForestClassifier(n_estimators=100, max_depth=8)",
+    "framework": "scikit-learn-onnx",
+    "provenance_source": "Local deterministic training (10000 rows, dataset_sha256=438f7ce3550e...)",
+    "onnx_size_mb": 0.6147,
+    "model_sha256": "c8d3571811fed7390a57130418bdb8c549d67c1b310a374055ded529de78c83e",
+    "sha256_verified": true,
+    "eval_accuracy": 0.963,
+    "eval_f1": 0.9627,
+    "eval_roc_auc": 0.9951,
+    "batch_4_mean_ms": 0.076,
+    "batch_4_p95_ms": 0.177,
+    "per_sample_mean_ms": 0.019,
+    "kubevigil_gate_admitted": true,
+    "kubevigil_gate_reason": "Gate 3A SBOM (CycloneDX-1.6-JSON) & Gate 3B AIBOM (kubevigil-container-anomaly-detector, model_sha256=c8d3571811fe...) verified."
+  },
+  "model_2_huggingface_distilbert": {
+    "model_name": "distilbert/distilbert-base-uncased-finetuned-sst-2-english",
+    "version": "2.0.0-hf",
+    "architecture": "DistilBertForSequenceClassification (67M params)",
+    "framework": "huggingface-optimum-onnx",
+    "provenance_source": "Hugging Face Hub commit 714eb0fa89d2... (upstream_dataset=stanfordnlp/sst2)",
+    "onnx_size_mb": 255.52,
+    "model_sha256": "6b07f1bdd7f5342a1914a57bf920f03f2085cc241483793fb47152e926870ae3",
+    "tokenizer_sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+    "sha256_verified": true,
+    "eval_accuracy": null,
+    "eval_f1": null,
+    "eval_roc_auc": null,
+    "batch_4_mean_ms": 38.02,
+    "batch_4_p95_ms": 44.563,
+    "per_sample_mean_ms": 9.505,
+    "kubevigil_gate_admitted": false,
+    "kubevigil_gate_reason": "Digest 'ghcr.io/leena890/kubevigil-hf-app@sha256:hf00000000000000000000000000000000000000000000000000000000000001' rejected: Incomplete AIBOM hashes (model_sha256/dataset_sha256 required)."
+  }
+}

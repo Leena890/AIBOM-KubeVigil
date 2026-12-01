@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-11-23T09:21:18.426817+00:00",
+  "recorded_utc": "2026-11-30T21:07:47.566827+00:00",
   "total_cases": 4,
   "passed_cases": 4,
   "results": [
@@ -9,7 +9,7 @@
       "expected_allowed": true,
       "actual_allowed": true,
       "http_status": 200,
-      "latency_ms": 6367.93,
+      "latency_ms": 6297.82,
       "assertion_passed": true,
       "decision_message": "All images cryptographically signed and SBOM-verified."
     },
@@ -19,7 +19,7 @@
       "expected_allowed": false,
       "actual_allowed": false,
       "http_status": 403,
-      "latency_ms": 16.16,
+      "latency_ms": 9.86,
       "assertion_passed": true,
       "decision_message": "Image 'ghcr.io/leena890/kubevigil-ai-app:v1.1.0' rejected: Mutable tags disallowed. Image must be pinned to an immutable '@sha256:<digest>'."
     },
@@ -29,7 +29,7 @@
       "expected_allowed": false,
       "actual_allowed": false,
       "http_status": 403,
-      "latency_ms": 14.96,
+      "latency_ms": 9.14,
       "assertion_passed": true,
       "decision_message": "Image 'untrusted-registry.io/app:latest' rejected: Mutable tags disallowed. Image must be pinned to an immutable '@sha256:<digest>'."
     },
@@ -39,7 +39,7 @@
       "expected_allowed": false,
       "actual_allowed": false,
       "http_status": 403,
-      "latency_ms": 2906.41,
+      "latency_ms": 2464.15,
       "assertion_passed": true,
       "decision_message": "Digest identity 'alpine@sha256:beefdbd8a1da6d2915566fde36db9db0b524eb737fc57cd1367effd16dc0d06d' rejected: Cosign signature verification failed (error during command execution: no signatures found)."
     }

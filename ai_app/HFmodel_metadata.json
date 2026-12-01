@@ -1,0 +1,24 @@
+{
+  "model_name": "distilbert/distilbert-base-uncased-finetuned-sst-2-english",
+  "model_version": "2.0.0-hf",
+  "framework": "huggingface-optimum-onnx",
+  "architecture": "DistilBertForSequenceClassification (67M params)",
+  "license": "Apache-2.0",
+  "upstream_dataset": "stanfordnlp/sst2",
+  "hf_commit_sha": "714eb0fa89d2f80546fda750413ed43d93601a13",
+  "onnx_size_mb": 255.52,
+  "model_sha256": "6b07f1bdd7f5342a1914a57bf920f03f2085cc241483793fb47152e926870ae3",
+  "tokenizer_sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+  "export_time_sec": 58.47,
+  "batch_2_cpu_inf_ms": 102.13,
+  "sample_predictions": [
+    {
+      "input": "Pod started normally and passed readiness probe on port 8000",
+      "label": "NEGATIVE"
+    },
+    {
+      "input": "Unauthorized root shell spawned with anomalous outbound network flood",
+      "label": "NEGATIVE"
+    }
+  ]
+}

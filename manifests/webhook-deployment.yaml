@@ -1,4 +1,4 @@
-﻿apiVersion: apps/v1
+apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: kubevigil-webhook
@@ -17,17 +17,25 @@ spec:
     spec:
       containers:
         - name: webhook
-          image: kubevigil:v11
+          image: 261558454512.dkr.ecr.eu-west-1.amazonaws.com/aibom_kubevigil:v11
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8443
               name: https
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "256Mi"
+            limits:
+              cpu: "1000m"
+              memory: "1Gi"
           volumeMounts:
             - name: certs-volume
               mountPath: /certs
               readOnly: true
             - name: ledger-volume
-              mountPath: /app/evidence
+              mountPath: /app/evidence/sbom_ledger.json
+              subPath: sbom_ledger.json
               readOnly: true
             - name: docker-config
               mountPath: /root/.docker
@@ -39,6 +47,8 @@ spec:
               scheme: HTTPS
             initialDelaySeconds: 5
             periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 6
           readinessProbe:
             httpGet:
               path: /healthz
@@ -46,6 +56,7 @@ spec:
               scheme: HTTPS
             initialDelaySeconds: 5
             periodSeconds: 10
+            timeoutSeconds: 5
       volumes:
         - name: certs-volume
           secret:
@@ -75,5 +86,3 @@ spec:
       name: https
   selector:
     app: kubevigil-webhook
-
-

@@ -1,0 +1,66 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: kubevigil-app
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kubevigil-ai-app
+  namespace: kubevigil-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: kubevigil-ai-app
+  template:
+    metadata:
+      labels:
+        app: kubevigil-ai-app
+    spec:
+      imagePullSecrets:
+        - name: ghcr-pull-secret
+      containers:
+        - name: ai-app
+          image: ghcr.io/leena890/kubevigil-ai-app@sha256:0be7b7f8d430a21b807b590b7f81785b01421979001ef9be70449bc9326d1130
+          ports:
+            - name: http
+              containerPort: 8000
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "256Mi"
+            limits:
+              cpu: "1000m"
+              memory: "1Gi"
+          startupProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 5
+            failureThreshold: 24
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 10
+            failureThreshold: 3
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: kubevigil-ai-app
+  namespace: kubevigil-app
+spec:
+  type: ClusterIP
+  selector:
+    app: kubevigil-ai-app
+  ports:
+    - name: http
+      port: 8000
+      targetPort: http

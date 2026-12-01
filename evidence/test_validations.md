@@ -54,27 +54,36 @@
 
 ## Phase 5: Gate 3 Admission Webhook Validation (Pass / Reject Matrix)
 - **Status:** PASSED (4/4 Test Assertions Verified)
-- **Recorded (UTC):** 2026-11-23T09:21:18.426817+00:00
+- **Recorded (UTC):** 2026-11-29T16:48:18.290650+00:00
 - **Raw Audit Artifact:** `evidence/gate3_admission_results.json`
 
 | Test Case | Target Image | Decision | Code | Latency (ms) | Webhook Reason |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| TC-01: Signed AI Workload + Valid SBOM/AIBOM | `ghcr.io/leena890/kubevigil-ai-app@sha256:0...c9326d1130` | **ALLOWED** | `200` | `6367.93` | All images cryptographically signed and SBOM-verified. |
-| TC-02: Mutable Tag Blocked | `ghcr.io/leena890/kubevigil-ai-app:v1.1.0` | **REJECTED** | `403` | `16.16` | Image 'ghcr.io/leena890/kubevigil-ai-app:v1.1.0' rejected: Mutable tags disallowed. Image must be pinned to an immutable '@sha256:<digest>'. |
-| TC-03: Untrusted Registry Image (test_deny.json) | `untrusted-registry.io/app:latest` | **REJECTED** | `403` | `14.96` | Image 'untrusted-registry.io/app:latest' rejected: Mutable tags disallowed. Image must be pinned to an immutable '@sha256:<digest>'. |
-| TC-04: Unsigned Digest-Pinned Image | `alpine@sha256:beefdbd8a1da6d2915566fde36db...d16dc0d06d` | **REJECTED** | `403` | `2906.41` | Digest identity 'alpine@sha256:beefdbd8a1da6d2915566fde36db9db0b524eb737fc57cd1367effd16dc0d06d' rejected: Cosign signature verification failed (error during command execution: no signatures found). |
+| TC-01: Signed AI Workload + Valid SBOM/AIBOM | `ghcr.io/leena890/kubevigil-ai-app@sha256:0...c9326d1130` | **ALLOWED** | `200` | `4367.64` | All images cryptographically signed and SBOM-verified. |
+| TC-02: Mutable Tag Blocked | `ghcr.io/leena890/kubevigil-ai-app:v1.1.0` | **REJECTED** | `403` | `7.05` | Image 'ghcr.io/leena890/kubevigil-ai-app:v1.1.0' rejected: Mutable tags disallowed. Image must be pinned to an immutable '@sha256:<digest>'. |
+| TC-03: Untrusted Registry Image (test_deny.json) | `untrusted-registry.io/app:latest` | **REJECTED** | `403` | `7.56` | Image 'untrusted-registry.io/app:latest' rejected: Mutable tags disallowed. Image must be pinned to an immutable '@sha256:<digest>'. |
+| TC-04: Unsigned Digest-Pinned Image | `alpine@sha256:beefdbd8a1da6d2915566fde36db...d16dc0d06d` | **REJECTED** | `403` | `2199.57` | Digest identity 'alpine@sha256:beefdbd8a1da6d2915566fde36db9db0b524eb737fc57cd1367effd16dc0d06d' rejected: Cosign signature verification failed (error during command execution: no signatures found). |
 
 ---
 
-## Phase 6: Live Kubernetes Cluster Enforcement & 3-Scenario Supervisor Demo
-- **Status:** PASSED
-- **Cluster Context:** `docker-desktop`
-- **Admission Webhook Deployment:** `kubevigil-webhook` (`kubevigil:v11`, Cosign `v3.0.2`)
-- **Live Cluster Enforcement Audit Logs:**
-  1. **Scenario 1 — Mutable Tag Attack (`UID=4f151099-1d74-4136-a71c-6588931fd6e2`):** `ghcr.io/leena890/kubevigil-ai-app:v1.1.0` rejected immediately (`Mutable tags disallowed`).
-  2. **Scenario 2 — Unsigned Digest Attack (`UID=5db52ea6-d2fd-4ab6-aaa2-ac3aaee51323`):** `alpine@sha256:beefdbd8...` rejected via Cosign (`no signatures found`).
-  3. **Scenario 3 — Signed & SBOM/AIBOM-Verified AI Workload (`UID=5ee36e1e-f7f4-4efc-bb8a-96634ad8fa86`):** `ghcr.io/leena890/kubevigil-ai-app@sha256:0be7b7f8d430a21b807b590b7f81785b01421979001ef9be70449bc9326d1130` admitted and reached `Running (1/1 Ready)`.
-- **Runtime ONNX Inference & AIBOM Verification (`kubevigil-ai-app`):**
-  - `GET /aibom` -> Verified `v1.1.0` `RandomForestClassifier` (`10,000` samples, `eval_accuracy=0.963`, `eval_f1=0.9627`, `eval_roc_auc=0.9951`)
-  - `POST /predict` (Normal Telemetry) -> `{"prediction":"BENIGN","label":0}`
-  - `POST /predict` (Anomalous Telemetry) -> `{"prediction":"MALICIOUS_ANOMALY","label":1}`
+## Phase 6: Comparative 3-Tier Evaluation (100 Deployments per Tier)
+
+| Policy Tier | Attack Detection Rate | False Positive Rate | Mean Latency (ms) | p50 Latency (ms) | p95 Latency (ms) | p99 Latency (ms) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| `tier1_baseline` | 0.0% (0/60) | 0.0% (0/40) | 326.28 | 324.22 | 362.97 | 398.73 |
+| `tier2_sbom_only` | 100.0% (60/60) | 0.0% (0/40) | 2939.84 | 2992.62 | 4502.29 | 4844.12 |
+| `tier3_full_kubevigil` | 100.0% (60/60) | 2.5% (1/40) | 2962.73 | 3097.54 | 4313.55 | 4813.04 |
+
+---
+
+## Phase 5: Gate 3 Admission Webhook Validation (Pass / Reject Matrix)
+* **Status:** PASSED (4/4 Test Assertions Verified)
+* **Recorded (UTC):** 2026-11-30T21:07:47.566827+00:00
+* **Raw Audit Artifact:** `evidence/gate3_admission_results.json`
+
+| Test Case | Target Image | Decision | Code | Latency (ms) | Webhook Reason |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| TC-01: Signed AI Workload + Valid SBOM/AIBOM | `ghcr.io/leena890/kubevigil-ai-app@sha256:0...c9326d1130` | **ALLOWED** | `200` | `6297.82` | All images cryptographically signed and SBOM-verified. |
+| TC-02: Mutable Tag Blocked | `ghcr.io/leena890/kubevigil-ai-app:v1.1.0` | **REJECTED** | `403` | `9.86` | Image 'ghcr.io/leena890/kubevigil-ai-app:v1.1.0' rejected: Mutable tags disallowed. Image must be pinned to an immutable '@sha256:<digest>'. |
+| TC-03: Untrusted Registry Image (test_deny.json) | `untrusted-registry.io/app:latest` | **REJECTED** | `403` | `9.14` | Image 'untrusted-registry.io/app:latest' rejected: Mutable tags disallowed. Image must be pinned to an immutable '@sha256:<digest>'. |
+| TC-04: Unsigned Digest-Pinned Image | `alpine@sha256:beefdbd8a1da6d2915566fde36db...d16dc0d06d` | **REJECTED** | `403` | `2464.15` | Digest identity 'alpine@sha256:beefdbd8a1da6d2915566fde36db9db0b524eb737fc57cd1367effd16dc0d06d' rejected: Cosign signature verification failed (error during command execution: no signatures found). |

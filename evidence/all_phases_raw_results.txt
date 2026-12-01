@@ -1,0 +1,993 @@
+======================================================================
+PHASE 1 & 4: AI MODEL METADATA & AIBOM (ai_app/model_metadata.json)
+======================================================================
+{
+  "model_name": "kubevigil-container-anomaly-detector",
+  "model_version": "1.1.0",
+  "framework": "scikit-learn-onnx",
+  "algorithm": "RandomForestClassifier(n_estimators=100, max_depth=8)",
+  "license": "Apache-2.0",
+  "dataset_rows": 10000,
+  "features": [
+    "syscall_rate",
+    "outbound_conns",
+    "cpu_pct",
+    "is_root"
+  ],
+  "dataset_sha256": "438f7ce3550eeee7632060b7bc7654e7ac50136f7099c270622ddd79f3a2ff11",
+  "model_sha256": "c8d3571811fed7390a57130418bdb8c549d67c1b310a374055ded529de78c83e",
+  "cv5_f1_score": 0.9694,
+  "eval_accuracy": 0.963,
+  "eval_precision": 0.9696,
+  "eval_recall": 0.956,
+  "eval_f1": 0.9627,
+  "eval_roc_auc": 0.9951
+}
+
+======================================================================
+PHASE 2, 3 & 4: PROVENANCE LEDGER & COSIGN/SBOM BINDING (evidence/sbom_ledger.json)
+======================================================================
+{
+  "registry.internal/verified-app:v1.0": {
+    "sbom_format": "CycloneDX-JSON",
+    "sbom_sha256": "4a5e1289b4f9810a7261d7a86f912e5c8e3e4a908123fa908123fa908123fa90",
+    "attestation_status": "VERIFIED",
+    "allowed": true
+  },
+  "nginx@sha256:4ff3c62589e60ffd597a82ec4704044a600375aa4b8400030f8b1a8c5eb38221": {
+    "image_name": "nginx:alpine",
+    "sbom_format": "CycloneDX-JSON",
+    "sbom_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "attestation_status": "VERIFIED",
+    "allowed": true
+  },
+  "python:3.11-slim": {
+    "sbom_format": "SPDX-JSON",
+    "sbom_sha256": "ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb",
+    "attestation_status": "VERIFIED",
+    "allowed": true
+  },
+  "ghcr.io/leena890/kubevigil-test@sha256:c64c687cbea9300178b30c95835354e34c4e4febc4badfe27102879de0483b5e": {
+    "image_name": "ghcr.io/leena890/kubevigil-test",
+    "sbom_format": "CycloneDX-JSON",
+    "sbom_file": "/evidence/kubevigil-test.sbom.json",
+    "sbom_sha256": "cbb11793559f96b1f52124fb13f60e0d38939773513748f9adbbadc051a5fc95",
+    "attestation_status": "VERIFIED",
+    "allowed": true
+  },
+  "ghcr.io/leena890/kubevigil-ai-app@sha256:b35cd4c99b7f9f93f062db784113968eb9672d169375812b97803a10ee5ad115": {
+    "image_name": "ghcr.io/leena890/kubevigil-ai-app",
+    "sbom_format": "CycloneDX-JSON",
+    "sbom_file": "/evidence/kubevigil-ai-app.sbom.json",
+    "sbom_sha256": "b63210aab7467dc4ccd50ade8bfd1c66b77e6509b91ee935a7c4ef3ae4e0e457",
+    "aibom": {
+      "model_name": "kubevigil-container-anomaly-detector",
+      "model_version": "1.0.0",
+      "framework": "scikit-learn-onnx",
+      "license": "Apache-2.0",
+      "dataset_sha256": "19470f8eb54b551864d7d7a7c3d9f0fa744b775be5249f584051562b7c174e46",
+      "model_sha256": "c02b5f9200fa0e423ad30789c7081bae0acc7df9ea28f5a410053de6270bf613",
+      "eval_accuracy": 1.0
+    },
+    "attestation_status": "VERIFIED",
+    "allowed": true
+  },
+  "ghcr.io/leena890/kubevigil-ai-app@sha256:0be7b7f8d430a21b807b590b7f81785b01421979001ef9be70449bc9326d1130": {
+    "sbom_format": "CycloneDX-1.6-JSON",
+    "sbom_path": "evidence/kubevigil-ai-app.sbom.json",
+    "sbom_sha256": "781ffa39b5bb9bf6d5b10292d110f9c9184cdf38da80141f36b41bf584ec233c",
+    "aibom": {
+      "model_name": "kubevigil-container-anomaly-detector",
+      "model_version": "1.1.0",
+      "framework": "scikit-learn-onnx",
+      "algorithm": "RandomForestClassifier(n_estimators=100, max_depth=8)",
+      "license": "Apache-2.0",
+      "dataset_rows": 10000,
+      "features": [
+        "syscall_rate",
+        "outbound_conns",
+        "cpu_pct",
+        "is_root"
+      ],
+      "dataset_sha256": "438f7ce3550eeee7632060b7bc7654e7ac50136f7099c270622ddd79f3a2ff11",
+      "model_sha256": "c8d3571811fed7390a57130418bdb8c549d67c1b310a374055ded529de78c83e",
+      "cv5_f1_score": 0.9694,
+      "eval_accuracy": 0.963,
+      "eval_precision": 0.9696,
+      "eval_recall": 0.956,
+      "eval_f1": 0.9627,
+      "eval_roc_auc": 0.9951
+    },
+    "attestation_status": "VERIFIED",
+    "allowed": true
+  }
+}
+
+======================================================================
+PHASE 5: GATE 3 ADMISSION PASS/REJECT RESULTS (evidence/gate3_admission_results.json)
+======================================================================
+{
+  "recorded_utc": "2026-11-29T16:48:18.290650+00:00",
+  "total_cases": 4,
+  "passed_cases": 4,
+  "results": [
+    {
+      "test_case": "TC-01: Signed AI Workload + Valid SBOM/AIBOM",
+      "image": "ghcr.io/leena890/kubevigil-ai-app@sha256:0be7b7f8d430a21b807b590b7f81785b01421979001ef9be70449bc9326d1130",
+      "expected_allowed": true,
+      "actual_allowed": true,
+      "http_status": 200,
+      "latency_ms": 4367.64,
+      "assertion_passed": true,
+      "decision_message": "All images cryptographically signed and SBOM-verified."
+    },
+    {
+      "test_case": "TC-02: Mutable Tag Blocked",
+      "image": "ghcr.io/leena890/kubevigil-ai-app:v1.1.0",
+      "expected_allowed": false,
+      "actual_allowed": false,
+      "http_status": 403,
+      "latency_ms": 7.05,
+      "assertion_passed": true,
+      "decision_message": "Image 'ghcr.io/leena890/kubevigil-ai-app:v1.1.0' rejected: Mutable tags disallowed. Image must be pinned to an immutable '@sha256:<digest>'."
+    },
+    {
+      "test_case": "TC-03: Untrusted Registry Image (test_deny.json)",
+      "image": "untrusted-registry.io/app:latest",
+      "expected_allowed": false,
+      "actual_allowed": false,
+      "http_status": 403,
+      "latency_ms": 7.56,
+      "assertion_passed": true,
+      "decision_message": "Image 'untrusted-registry.io/app:latest' rejected: Mutable tags disallowed. Image must be pinned to an immutable '@sha256:<digest>'."
+    },
+    {
+      "test_case": "TC-04: Unsigned Digest-Pinned Image",
+      "image": "alpine@sha256:beefdbd8a1da6d2915566fde36db9db0b524eb737fc57cd1367effd16dc0d06d",
+      "expected_allowed": false,
+      "actual_allowed": false,
+      "http_status": 403,
+      "latency_ms": 2199.57,
+      "assertion_passed": true,
+      "decision_message": "Digest identity 'alpine@sha256:beefdbd8a1da6d2915566fde36db9db0b524eb737fc57cd1367effd16dc0d06d' rejected: Cosign signature verification failed (error during command execution: no signatures found)."
+    }
+  ]
+}
+
+======================================================================
+PHASE 6 - TIER 1: BASELINE SUMMARY (100 RUNS) (evidence/tier1_baseline_summary.json)
+======================================================================
+{
+  "tier": "tier1_baseline",
+  "total_requests": 100,
+  "true_positives_blocked": 0,
+  "true_negatives_admitted": 40,
+  "false_positives": 0,
+  "false_negatives_bypassed": 60,
+  "attack_detection_rate_pct": 0.0,
+  "false_positive_rate_pct": 0.0,
+  "mean_latency_ms": 326.28,
+  "stdev_latency_ms": 28.5,
+  "p50_latency_ms": 324.22,
+  "p95_latency_ms": 362.97,
+  "p99_latency_ms": 398.73
+}
+
+======================================================================
+PHASE 6 - TIER 2: SBOM-ONLY SUMMARY (100 RUNS) (evidence/tier2_sbom_only_summary.json)
+======================================================================
+{
+  "tier": "tier2_sbom_only",
+  "total_requests": 100,
+  "true_positives_blocked": 60,
+  "true_negatives_admitted": 40,
+  "false_positives": 0,
+  "false_negatives_bypassed": 0,
+  "attack_detection_rate_pct": 100.0,
+  "false_positive_rate_pct": 0.0,
+  "mean_latency_ms": 2939.84,
+  "stdev_latency_ms": 1372.47,
+  "p50_latency_ms": 2992.62,
+  "p95_latency_ms": 4502.29,
+  "p99_latency_ms": 4844.12
+}
+
+======================================================================
+PHASE 6 - TIER 3: FULL KUBEVIGIL SUMMARY (100 RUNS) (evidence/tier3_full_kubevigil_summary.json)
+======================================================================
+{
+  "tier": "tier3_full_kubevigil",
+  "total_requests": 100,
+  "true_positives_blocked": 60,
+  "true_negatives_admitted": 39,
+  "false_positives": 1,
+  "false_negatives_bypassed": 0,
+  "attack_detection_rate_pct": 100.0,
+  "false_positive_rate_pct": 2.5,
+  "mean_latency_ms": 2962.73,
+  "stdev_latency_ms": 1689.91,
+  "p50_latency_ms": 3097.54,
+  "p95_latency_ms": 4313.55,
+  "p99_latency_ms": 4813.04
+}
+
+======================================================================
+PHASE 4: CYCLONEDX SBOM SUMMARY EXCERPT (evidence/kubevigil-ai-app.sbom.json)
+======================================================================
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "metadata": {
+    "timestamp": "2026-11-23T09:21:06Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "author": "anchore",
+          "name": "syft",
+          "version": "1.57.2"
+        }
+      ]
+    },
+    "component": {
+      "bom-ref": "2d9dd9b775b44c0b",
+      "type": "container",
+      "name": "ghcr.io/leena890/kubevigil-ai-app",
+      "version": "sha256:0be7b7f8d430a21b807b590b7f81785b01421979001ef9be70449bc9326d1130"
+    }
+  },
+  "total_components": 616,
+  "sample_components": [
+    {
+      "bom-ref": "7b50ff083cf9562f",
+      "type": "application",
+      "name": "Simple Launcher",
+      "version": "1.1.0.14",
+      "cpe": "cpe:2.3:a:Simple_Launcher:Simple_Launcher:1.1.0.14:*:*:*:*:*:*:*",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "pe-binary-package-cataloger"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "binary"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "pe-binary"
+        },
+        {
+          "name": "syft:location:0:layerID",
+          "value": "sha256:963bbe74d7fd1230e35556a68a082c3c38f483207d18f981eb8a966fa9868b2f"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "/usr/local/lib/python3.13/site-packages/pip/_vendor/distlib/t32.exe"
+        }
+      ]
+    },
+    {
+      "bom-ref": "0ba47e4adb5bc7ad",
+      "type": "application",
+      "name": "Simple Launcher",
+      "version": "1.1.0.14",
+      "cpe": "cpe:2.3:a:Simple_Launcher:Simple_Launcher:1.1.0.14:*:*:*:*:*:*:*",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "pe-binary-package-cataloger"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "binary"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "pe-binary"
+        },
+        {
+          "name": "syft:location:0:layerID",
+          "value": "sha256:963bbe74d7fd1230e35556a68a082c3c38f483207d18f981eb8a966fa9868b2f"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "/usr/local/lib/python3.13/site-packages/pip/_vendor/distlib/t64-arm.exe"
+        }
+      ]
+    },
+    {
+      "bom-ref": "84ec9568cb6d5bc1",
+      "type": "application",
+      "name": "Simple Launcher",
+      "version": "1.1.0.14",
+      "cpe": "cpe:2.3:a:Simple_Launcher:Simple_Launcher:1.1.0.14:*:*:*:*:*:*:*",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "pe-binary-package-cataloger"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "binary"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "pe-binary"
+        },
+        {
+          "name": "syft:location:0:layerID",
+          "value": "sha256:963bbe74d7fd1230e35556a68a082c3c38f483207d18f981eb8a966fa9868b2f"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "/usr/local/lib/python3.13/site-packages/pip/_vendor/distlib/t64.exe"
+        }
+      ]
+    },
+    {
+      "bom-ref": "e91d25ad1eeb6a37",
+      "type": "application",
+      "name": "Simple Launcher",
+      "version": "1.1.0.14",
+      "cpe": "cpe:2.3:a:Simple_Launcher:Simple_Launcher:1.1.0.14:*:*:*:*:*:*:*",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "pe-binary-package-cataloger"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "binary"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "pe-binary"
+        },
+        {
+          "name": "syft:location:0:layerID",
+          "value": "sha256:963bbe74d7fd1230e35556a68a082c3c38f483207d18f981eb8a966fa9868b2f"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "/usr/local/lib/python3.13/site-packages/pip/_vendor/distlib/w32.exe"
+        }
+      ]
+    },
+    {
+      "bom-ref": "67bec655c32ac040",
+      "type": "application",
+      "name": "Simple Launcher",
+      "version": "1.1.0.14",
+      "cpe": "cpe:2.3:a:Simple_Launcher:Simple_Launcher:1.1.0.14:*:*:*:*:*:*:*",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "pe-binary-package-cataloger"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "binary"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "pe-binary"
+        },
+        {
+          "name": "syft:location:0:layerID",
+          "value": "sha256:963bbe74d7fd1230e35556a68a082c3c38f483207d18f981eb8a966fa9868b2f"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "/usr/local/lib/python3.13/site-packages/pip/_vendor/distlib/w64-arm.exe"
+        }
+      ]
+    },
+    {
+      "bom-ref": "a750bc4584e17517",
+      "type": "application",
+      "name": "Simple Launcher",
+      "version": "1.1.0.14",
+      "cpe": "cpe:2.3:a:Simple_Launcher:Simple_Launcher:1.1.0.14:*:*:*:*:*:*:*",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "pe-binary-package-cataloger"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "binary"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "pe-binary"
+        },
+        {
+          "name": "syft:location:0:layerID",
+          "value": "sha256:963bbe74d7fd1230e35556a68a082c3c38f483207d18f981eb8a966fa9868b2f"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "/usr/local/lib/python3.13/site-packages/pip/_vendor/distlib/w64.exe"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:deb/debian/adduser@3.152?arch=all&distro=debian-13.7&package-id=28c3c1bd0d4f48db",
+      "type": "library",
+      "publisher": "Debian Adduser Developers <adduser@packages.debian.org>",
+      "name": "adduser",
+      "version": "3.152",
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-or-later"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:adduser:adduser:3.152:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/adduser@3.152?arch=all&distro=debian-13.7",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "dpkg-db-cataloger"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "deb"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "dpkg-db-entry"
+        },
+        {
+          "name": "syft:location:0:layerID",
+          "value": "sha256:963bbe74d7fd1230e35556a68a082c3c38f483207d18f981eb8a966fa9868b2f"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "/var/lib/dpkg/status"
+        },
+        {
+          "name": "syft:location:1:layerID",
+          "value": "sha256:963bbe74d7fd1230e35556a68a082c3c38f483207d18f981eb8a966fa9868b2f"
+        },
+        {
+          "name": "syft:location:1:path",
+          "value": "/usr/share/doc/adduser/copyright"
+        },
+        {
+          "name": "syft:location:2:layerID",
+          "value": "sha256:963bbe74d7fd1230e35556a68a082c3c38f483207d18f981eb8a966fa9868b2f"
+        },
+        {
+          "name": "syft:location:2:path",
+          "value": "/var/lib/dpkg/info/adduser.conffiles"
+        },
+        {
+          "name": "syft:location:3:layerID",
+          "value": "sha256:963bbe74d7fd1230e35556a68a082c3c38f483207d18f981eb8a966fa9868b2f"
+        },
+        {
+          "name": "syft:location:3:path",
+          "value": "/var/lib/dpkg/info/adduser.list"
+        },
+        {
+          "name": "syft:location:4:layerID",
+          "value": "sha256:963bbe74d7fd1230e35556a68a082c3c38f483207d18f981eb8a966fa9868b2f"
+        },
+        {
+          "name": "syft:location:4:path",
+          "value": "/var/lib/dpkg/info/adduser.md5sums"
+        },
+        {
+          "name": "syft:location:5:layerID",
+          "value": "sha256:963bbe74d7fd1230e35556a68a082c3c38f483207d18f981eb8a966fa9868b2f"
+        },
+        {
+          "name": "syft:location:5:path",
+          "value": "/var/lib/dpkg/info/adduser.postrm"
+        },
+        {
+          "name": "syft:location:6:layerID",
+          "value": "sha256:963bbe74d7fd1230e35556a68a082c3c38f483207d18f981eb8a966fa9868b2f"
+        },
+        {
+          "name": "syft:location:6:path",
+          "value": "/var/lib/dpkg/info/adduser.preinst"
+        },
+        {
+          "name": "syft:metadata:installedSize",
+          "value": "428"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/annotated-types@0.8.0?package-id=243c621b8df71f5e",
+      "type": "library",
+      "author": "Adrian Garcia Badaracco <1755071+adriangb@users.noreply.github.com>, Samuel Colvin <s@muelcolvin.com>, Zac Hatfield-Dodds <zac@zhd.dev>",
+      "name": "annotated-types",
+      "version": "0.8.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:adrian_garcia_badaracco_\\<1755071\\+adriangb_project:python-annotated-types:0.8.0:*:*:*:*:*:*:*",
+      "purl": "pkg:pypi/annotated-types@0.8.0",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "python-installed-package-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "python"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "python-package"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:adrian_garcia_badaracco_\\<1755071\\+adriangb_project:python_annotated_types:0.8.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:adrian_garcia_badaracco_\\<1755071\\+adriangbproject:python-annotated-types:0.8.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:adrian_garcia_badaracco_\\<1755071\\+adriangbproject:python_annotated_types:0.8.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:adrian_garcia_badaracco_\\<1755071\\+adriangb_project:annotated-types:0.8.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:adrian_garcia_badaracco_\\<1755071\\+adriangb_project:annotated_types:0.8.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:adrian-garcia-badaracco-\\<1755071\\+adriangb:python-annotated-types:0.8.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:adrian-garcia-badaracco-\\<1755071\\+adriangb:python_annotated_types:0.8.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:adrian_garcia_badaracco_\\<1755071\\+adriangb:python-annotated-types:0.8.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:adrian_garcia_badaracco_\\<1755071\\+adriangb:python_annotated_types:0.8.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:adrian_garcia_badaracco_\\<1755071\\+adriangbproject:annotated-types:0.8.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:adrian_garcia_badaracco_\\<1755071\\+adriangbproject:annotated_types:0.8.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:adrian-garcia-badaracco-\\<1755071\\+adriangb:annotated-types:0.8.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:adrian-garcia-badaracco-\\<1755071\\+adriangb:annotated_types:0.8.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:adrian_garcia_badaracco_\\<1755071\\+adriangb:annotated-types:0.8.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:adrian_garcia_badaracco_\\<1755071\\+adriangb:annotated_types:0.8.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:python-annotated-types:python-annotated-types:0.8.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:python-annotated-types:python_annotated_types:0.8.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:python_annotated_types:python-annotated-types:0.8.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:python_annotated_types:python_annotated_types:0.8.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:python-annotated:python-annotated-types:0.8.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:python-annotated:python_annotated_types:0.8.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:python_annotated:python-annotated-types:0.8.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:python_annotated:python_annotated_types:0.8.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:annotated-types:python-annotated-types:0.8.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:annotated-types:python_annotated_types:0.8.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:annotated_types:python-annotated-types:0.8.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:annotated_types:python_annotated_types:0.8.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:python-annotated-types:annotated-types:0.8.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:python-annotated-types:annotated_types:0.8.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:python_annotated_types:annotated-types:0.8.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:python_annotated_types:annotated_types:0.8.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:annotated:python-annotated-types:0.8.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:annotated:python_annotated_types:0.8.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:python-annotated:annotated-types:0.8.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:python-annotated:annotated_types:0.8.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:python_annotated:annotated-types:0.8.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:python_annotated:annotated_types:0.8.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:annotated-types:annotated-types:0.8.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:annotated-types:annotated_types:0.8.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:annotated_types:annotated-types:0.8.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:annotated_types:annotated_types:0.8.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:python:python-annotated-types:0.8.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:python:python_annotated_types:0.8.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:annotated:annotated-types:0.8.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:annotated:annotated_types:0.8.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:python:annotated-types:0.8.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:python:annotated_types:0.8.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:location:0:layerID",
+          "value": "sha256:a8c4d2cabab91ea3c2522a7e78f5c82ec14fd76e674917a2e74a8976d00450c2"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "/usr/local/lib/python3.13/site-packages/annotated_types-0.8.0.dist-info/METADATA"
+        },
+        {
+          "name": "syft:location:1:layerID",
+          "value": "sha256:a8c4d2cabab91ea3c2522a7e78f5c82ec14fd76e674917a2e74a8976d00450c2"
+        },
+        {
+          "name": "syft:location:1:path",
+          "value": "/usr/local/lib/python3.13/site-packages/annotated_types-0.8.0.dist-info/RECORD"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/anyio@4.16.0?package-id=00ae48355bcaa656",
+      "type": "library",
+      "author": "Alex Gr\u00f6nholm <alex.gronholm@nextday.fi>",
+      "name": "anyio",
+      "version": "4.16.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:python-anyio:python-anyio:4.16.0:*:*:*:*:*:*:*",
+      "purl": "pkg:pypi/anyio@4.16.0",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "python-installed-package-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "python"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "python-package"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:python-anyio:python_anyio:4.16.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:python_anyio:python-anyio:4.16.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:python_anyio:python_anyio:4.16.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:python:python-anyio:4.16.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:python:python_anyio:4.16.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:anyio:python-anyio:4.16.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:anyio:python_anyio:4.16.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:python-anyio:anyio:4.16.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:python_anyio:anyio:4.16.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:python:anyio:4.16.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:anyio:anyio:4.16.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:location:0:layerID",
+          "value": "sha256:a8c4d2cabab91ea3c2522a7e78f5c82ec14fd76e674917a2e74a8976d00450c2"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "/usr/local/lib/python3.13/site-packages/anyio-4.16.0.dist-info/METADATA"
+        },
+        {
+          "name": "syft:location:1:layerID",
+          "value": "sha256:a8c4d2cabab91ea3c2522a7e78f5c82ec14fd76e674917a2e74a8976d00450c2"
+        },
+        {
+          "name": "syft:location:1:path",
+          "value": "/usr/local/lib/python3.13/site-packages/anyio-4.16.0.dist-info/RECORD"
+        },
+        {
+          "name": "syft:location:2:layerID",
+          "value": "sha256:a8c4d2cabab91ea3c2522a7e78f5c82ec14fd76e674917a2e74a8976d00450c2"
+        },
+        {
+          "name": "syft:location:2:path",
+          "value": "/usr/local/lib/python3.13/site-packages/anyio-4.16.0.dist-info/top_level.txt"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:deb/debian/apt@3.0.4?arch=amd64&distro=debian-13.7&package-id=0000241280abe062",
+      "type": "library",
+      "publisher": "APT Development Team <deity@lists.debian.org>",
+      "name": "apt",
+      "version": "3.0.4",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "id": "GPL-2.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "id": "curl"
+          }
+        },
+        {
+          "license": {
+            "name": "Expat"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:apt:apt:3.0.4:*:*:*:*:*:*:*",
+      "purl": "pkg:deb/debian/apt@3.0.4?arch=amd64&distro=debian-13.7",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "dpkg-db-cataloger"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "deb"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "dpkg-db-entry"
+        },
+        {
+          "name": "syft:location:0:layerID",
+          "value": "sha256:963bbe74d7fd1230e35556a68a082c3c38f483207d18f981eb8a966fa9868b2f"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "/var/lib/dpkg/status"
+        },
+        {
+          "name": "syft:location:10:layerID",
+          "value": "sha256:dd57f90311a2567b55ff22eeacff1602fd04ad7566e315957731359eab173b90"
+        },
+        {
+          "name": "syft:location:10:path",
+          "value": "/var/lib/dpkg/info/apt.triggers"
+        },
+        {
+          "name": "syft:location:1:layerID",
+          "value": "sha256:dd57f90311a2567b55ff22eeacff1602fd04ad7566e315957731359eab173b90"
+        },
+        {
+          "name": "syft:location:1:path",
+          "value": "/usr/share/doc/apt/copyright"
+        },
+        {
+          "name": "syft:location:2:layerID",
+          "value": "sha256:dd57f90311a2567b55ff22eeacff1602fd04ad7566e315957731359eab173b90"
+        },
+        {
+          "name": "syft:location:2:path",
+          "value": "/var/lib/dpkg/info/apt.conffiles"
+        },
+        {
+          "name": "syft:location:3:layerID",
+          "value": "sha256:dd57f90311a2567b55ff22eeacff1602fd04ad7566e315957731359eab173b90"
+        },
+        {
+          "name": "syft:location:3:path",
+          "value": "/var/lib/dpkg/info/apt.list"
+        },
+        {
+          "name": "syft:location:4:layerID",
+          "value": "sha256:dd57f90311a2567b55ff22eeacff1602fd04ad7566e315957731359eab173b90"
+        },
+        {
+          "name": "syft:location:4:path",
+          "value": "/var/lib/dpkg/info/apt.md5sums"
+        },
+        {
+          "name": "syft:location:5:layerID",
+          "value": "sha256:dd57f90311a2567b55ff22eeacff1602fd04ad7566e315957731359eab173b90"
+        },
+        {
+          "name": "syft:location:5:path",
+          "value": "/var/lib/dpkg/info/apt.postinst"
+        },
+        {
+          "name": "syft:location:6:layerID",
+          "value": "sha256:dd57f90311a2567b55ff22eeacff1602fd04ad7566e315957731359eab173b90"
+        },
+        {
+          "name": "syft:location:6:path",
+          "value": "/var/lib/dpkg/info/apt.postrm"
+        },
+        {
+          "name": "syft:location:7:layerID",
+          "value": "sha256:dd57f90311a2567b55ff22eeacff1602fd04ad7566e315957731359eab173b90"
+        },
+        {
+          "name": "syft:location:7:path",
+          "value": "/var/lib/dpkg/info/apt.preinst"
+        },
+        {
+          "name": "syft:location:8:layerID",
+          "value": "sha256:dd57f90311a2567b55ff22eeacff1602fd04ad7566e315957731359eab173b90"
+        },
+        {
+          "name": "syft:location:8:path",
+          "value": "/var/lib/dpkg/info/apt.prerm"
+        },
+        {
+          "name": "syft:location:9:layerID",
+          "value": "sha256:dd57f90311a2567b55ff22eeacff1602fd04ad7566e315957731359eab173b90"
+        },
+        {
+          "name": "syft:location:9:path",
+          "value": "/var/lib/dpkg/info/apt.shlibs"
+        },
+        {
+          "name": "syft:metadata:installedSize",
+          "value": "4481"
+        }
+      ]
+    }
+  ]
+}
